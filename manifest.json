@@ -1,18 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "IMLCA → Google Sheet",
-  "version": "1.1.0",
-  "description": "Extracts athlete fields from IMLCA pages and posts to a Google Form linked to your Sheet.",
+  "name": "IMLCA Feed Export",
+  "version": "1.0.0",
+  "description": "Exports athlete profiles to Google Sheets and recruits feeds to CSV from SportsRecruits / IMLCA pages.",
+  "permissions": ["cookies", "storage"],
+  "host_permissions": ["https://*.sportsrecruits.com/*"],
+  "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
-      "matches": [
-        "https://imlca.sportsrecruits.com/athlete/*",
-        "https://imlca.sportsrecruits.com/recruits*"
-      ],
+      "matches": ["https://*.sportsrecruits.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
-  ],
-  "permissions": [],
-  "host_permissions": ["https://imlca.sportsrecruits.com/*"]
+  ]
 }
